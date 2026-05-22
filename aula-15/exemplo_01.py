@@ -12,7 +12,9 @@ engine = create_engine(
     f'mysql+pymysql://{user}:{password}@{host}/{database}'
 )
 
-query = 'SELECT * FROM cadastro_produtos'
+query = 'SELECT produto, `preço unitario` FROM cadastro_produtos'
 
 df_produtos = pd.read_sql(query , engine)
 print(df_produtos)
+
+# pip install sqlAlchemy pymysql
